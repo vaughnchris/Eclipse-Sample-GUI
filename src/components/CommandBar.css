@@ -1,0 +1,132 @@
+.command-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: left;
+    width: 100%;
+    padding: 10px;
+    background-color: #fff;
+    border-bottom: 2px solid #fff;
+}
+.spacer {
+    width: 2rem;
+}
+.command-bar-left-align-group {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    gap: .75rem;
+}
+.command-bar-right-align-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto; /* This pushes the group to the right */
+    gap: 1rem;
+}
+
+.action-button-group {
+    gap: 0; /* Add spacing between items in the right group */
+    border: 1px solid gray;
+    border-radius: .75rem;
+    overflow: hidden;
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Space between icon and text */
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #e0e0e0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #d0d0d0;
+    //border: 1px solid lightcoral;
+}
+
+.material-symbols-outlined {
+    font-size: 20px; /* Adjust icon size */
+}
+
+/* Switch Styles */
+.switch {
+    position: relative;
+    cursor: pointer;
+    width: 40px;
+    height: 24px;
+
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #747bff;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #747bff;
+}
+
+input:checked + .slider:before {
+    transform: translateX(16px);
+}
+
+/* Rounded sliders */
+.slider.round {
+    border-radius: 24px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+@media (prefers-color-scheme: dark) {
+    .command-bar {
+        background-color: #242424;
+        border-color: #444;
+    }
+    .button {
+        background-color: #333;
+        color: white;
+    }
+    .button:hover {
+        background-color: #444;
+    }
+    .slider {
+        background-color: #555;
+    }
+    input:checked + .slider {
+        background-color: #747bff;
+    }
+}
